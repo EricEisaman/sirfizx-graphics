@@ -1,52 +1,28 @@
-export const DOMAIN = "gianmarcocavallo.com";
+export const DOMAIN = "ericeisaman.github.io";
 
 export const SITE = {
   site: {
     domain: DOMAIN,
-    url: `https://${DOMAIN}/`,
+    url: `https://${DOMAIN}/sirfizx-graphics/`,
   },
   author: {
-    firstName: "Gianmarco",
-    lastName: "Cavallo",
-    fullName: "Gianmarco Cavallo",
-    shortName: "Gianmarco",
-    jobTitle: "Freelance Full Stack Developer",
-    twitterHandle: "gianmarcocavallo", // without "@"
+    firstName: "Eric",
+    lastName: "Eisaman",
+    fullName: "Eric Eisaman",
+    shortName: "Eric",
+    jobTitle:
+      "Engineering, Honors Physics, STEM Electronics and Robotics, and Computer Game Development Teacher",
   },
   location: {
-    countryName: "Italy",
-    countryCode: "IT",
-    timezone: "Europe/Rome",
+    countryName: "United States",
+    countryCode: "US",
+    timezone: "America/New_York",
   },
   links: {
-    github: "https://github.com/Ladvace",
-    linkedin: "https://www.linkedin.com/in/gianmarco-cavallo/",
-    medium: "https://ladvace.medium.com/",
-    dribbble: "https://dribbble.com/Ladvace_Jace",
-    behance: "https://www.behance.net/Ladvace",
-    email: `contact@${DOMAIN}`,
+    github: "https://github.com/EricEisaman",
+    linkedin: "https://www.linkedin.com/in/eisaman/",
+    medium: "",
+    email: "",
   },
-  cal: {
-    username: "ladvace",
-    durationNamespace: "15min",
-    origin: "https://cal.com",
-  },
-  visitedCountries: [
-    "France",
-    "China",
-    "Italy",
-    "Sri Lanka",
-    "Uzbekistan",
-    "Turkey",
-    "Greece",
-    "Malta",
-    "Hungary",
-    "Portugal",
-    "Morocco",
-    "Greece",
-    "Spain",
-    "Netherlands",
-    "Belgium",
-    "Spain",
-  ],
+  highlightedCountries: ["USA"] as string[],
 };

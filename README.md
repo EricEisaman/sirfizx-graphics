@@ -1,49 +1,47 @@
-# ⚡️ astro-bento-portfolio
+# Eric Eisaman
 
-A modern, bento-style personal portfolio built with **[Astro](https://astro.build)**.
+A modern, bento-style personal portfolio for Eric Eisaman, built with **[Astro](https://astro.build)**. Eric teaches Engineering, Honors Physics, STEM Electronics and Robotics, and Computer Game Development, and works as a consulting software engineer.
 
-![astro-bento-portfolio — a bento-like personal portfolio template](public/preview.webp)
-
-**Live:** [gianmarcocavallo.com](https://gianmarcocavallo.com/)
+**Live:** [ericeisaman.github.io/sirfizx-graphics](https://ericeisaman.github.io/sirfizx-graphics/)
 
 ---
 
 ## Features
 
-- 🧩 **Bento-grid layout** — sleek, minimal, single-page-first design
-- 🎨 **Switchable UI themes** — glass, sharp, neon and paper styles, with color variants
-- 📱 **Fully responsive**
-- ✍️ **Blog** with Markdown content, reading-time estimates and **RSS** (`/rss.xml`)
-- 💬 **Guestbook** — visitors can leave messages and reactions (backed by libSQL)
-- 🌍 **Interactive 3D globe** and a **travel map** of visited countries
-- 🧪 **Playground** — a collection of animation/interaction experiments (GSAP morphs, Rive, WebGL-ish effects, scroll animations, and more)
-- 🔊 Subtle **UI sound effects** (toggleable)
-- 🚀 **Performance & SEO optimized** — sitemap, robots.txt, Open Graph tags
-- ☁️ Ready to deploy on **[Netlify](https://www.netlify.com/)** (SSR)
+- **Bento-grid layout**: sleek, minimal, single-page-first design
+- **Graphics Works**: games, sprites, simulations, robotics, physics, and procedural audio tiles
+- **Switchable UI themes**: glass, sharp, neon, and paper styles with color variants
+- **Fully responsive**
+- **Blog** with Markdown content, reading-time estimates, and an RSS feed
+- **Guestbook** backed by GitHub Issues, with no database or server runtime
+- **Earth** page with an interactive globe and highlighted country map
+- **Playground** with Canvas, SVG, GSAP, Motion, avatar spritesheet, and dither experiments
+- Subtle **UI sound effects** with a toggle
+- **Performance and SEO** with sitemap, robots.txt, and Open Graph tags
+- **Static deploy** on GitHub Pages
 
 ## Tech Stack
 
 | Area       | Tools                                                                                                                             |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Framework  | [Astro](https://astro.build) (SSR)                                                                                                |
+| Framework  | [Astro](https://astro.build) (static output) |
 | Styling    | [UnoCSS](https://unocss.dev/)                                                                                                     |
 | UI islands | [SolidJS](https://www.solidjs.com/), [Svelte](https://svelte.dev/)                                                                |
-| Animation  | [Motion](https://motion.dev/), [GSAP](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/), [Rive](https://rive.app/) |
+| Animation  | [Motion](https://motion.dev/), [GSAP](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/) |
 | Dataviz    | [D3](https://d3js.org/) (globe)                                                                                                   |
-| Database   | [Drizzle ORM](https://orm.drizzle.team/) on [libSQL / Turso](https://turso.tech/) (guestbook)                                     |
-| Hosting    | [Netlify adapter](https://docs.astro.build/en/guides/integrations-guide/netlify/)                                                 |
+| Hosting    | [GitHub Pages](https://pages.github.com/) |
 
 ## Prerequisites
 
-- **Node.js** `24.13.0` (see [`.nvmrc`](.nvmrc) — run `nvm use`)
+- **Node.js** `24.13.0` (see [`.nvmrc`](.nvmrc), then run `nvm use`)
 - **[pnpm](https://pnpm.io/)** (this repo uses `pnpm@10`)
 
 ## Getting Started
 
 ```bash
 # 1. Clone
-git clone https://github.com/Ladvace/astro-bento-portfolio
-cd astro-bento-portfolio
+git clone https://github.com/EricEisaman/sirfizx-graphics
+cd sirfizx-graphics
 
 # 2. Install dependencies
 pnpm install
@@ -64,8 +62,7 @@ This walks you through your name, links, email, location/timezone and more, upda
 
 A few things the script **doesn't** cover:
 
-- Swap the avatar/memoji images — replace `src/assets/me-dither*.webp` with your own.
-- Remove (or replace with your own ID) the **Umami analytics** script tag in `src/layouts/BasicLayout.astro`.
+- Swap the avatar sprite sheets in `public` and the graphics tiles in `src/assets/graphics` with your own.
 
 ## Scripts
 
@@ -74,43 +71,21 @@ A few things the script **doesn't** cover:
 | `pnpm dev`        | Start the dev server                 |
 | `pnpm build`      | Production build                     |
 | `pnpm preview`    | Preview the production build locally |
+| `pnpm serve:dist` | Serve `dist` on port 4322            |
 | `pnpm check`      | Type-check with `astro check`        |
 | `pnpm eslint`     | Lint `src`                           |
 | `pnpm format`     | Format with Prettier                 |
 | `pnpm site-setup` | Interactive personalization          |
 
-## Database (Guestbook)
+## Guestbook
 
-The guestbook uses [Drizzle ORM](https://orm.drizzle.team/) over a remote **libSQL** database (e.g. [Turso](https://turso.tech/)). Provide your database credentials as environment variables:
+The guestbook is static. Its buttons open GitHub Issues for this repo, so signing and reading messages need no database, API route, or environment variables.
 
-```bash
-TURSO_DATABASE_URL=libsql://<your-database>.turso.io
-TURSO_AUTH_TOKEN=<your-auth-token>
-```
+## Deploy on GitHub Pages
 
-Then create the table:
+Pushing to `master` runs the GitHub Actions workflow, builds the static site with pnpm, and publishes `dist` to GitHub Pages.
 
-```sql
-CREATE TABLE "Guestbook" (
-  "id" integer PRIMARY KEY,
-  "name" text NOT NULL,
-  "message" text NOT NULL,
-  "website" text,
-  "parentId" integer,
-  "heartCount" integer,
-  "createdAt" text NOT NULL
-);
-```
-
-The client and schema live in `src/lib/db.ts`. `createdAt` is stored as an ISO 8601 string.
-
-> These variables must be set in your deploy environment. If you don't need the guestbook, delete `src/lib/db.ts`, `src/pages/guestbook.astro` and the `src/pages/api/guestbook.ts` / `reactions.ts` routes.
-
-## Deploy on Netlify 🚀
-
-Deploying on Netlify is optional but recommended for the quickest setup. Fork this repo and link it to your Netlify account — or use the one-click button below. Remember to set the database environment variables (above) in your Netlify site settings.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Ladvace/astro-bento-portfolio)
+The default site URL is `https://ericeisaman.github.io/sirfizx-graphics/`. To build for another URL, set `SITE_URL` to the full site URL including any project path. The config calculates the origin and base path from that value.
 
 ## License
 
@@ -118,4 +93,4 @@ Released under the [MIT License](LICENSE).
 
 ## Author
 
-**Gianmarco Cavallo** — [github.com/Ladvace](https://github.com/Ladvace) · [gianmarcocavallo.com](https://gianmarcocavallo.com/)
+**Eric Eisaman**: [github.com/EricEisaman](https://github.com/EricEisaman) · [linkedin.com/in/eisaman](https://www.linkedin.com/in/eisaman/)

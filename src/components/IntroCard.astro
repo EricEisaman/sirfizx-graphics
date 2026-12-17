@@ -14,34 +14,33 @@ import AvatarSprite from "./AvatarSprite.astro";
         <h6 class="text-sm font-light m-0 text-darkslate-300">welcome</h6>
 
         <p class="sr-only">
-          Hi, I'm {SITE.author.fullName}, a full-stack developer
-          (frontend-leaning) with a good eye for design. I've worked across
-          startups, consultancy agencies and corporate companies, often as the
-          bridge between designers and engineers. If you have a project in mind,
-          want to collaborate, or just want to say hello, I'd love to hear from
-          you. Beyond coding, I'm passionate about design, illustration,
-          animation, photography, and parametric 3D modelling. I love
-          travelling, and I have an unusual hobby of collecting vintage
-          passports, fascinating pieces of history.
+          Hi, I'm {SITE.author.fullName}. I teach Engineering, Honors
+          Physics, STEM Electronics and Robotics, and Computer Game
+          Development. I have taught in Secondary Education since 2013,
+          including AP Calculus, Engineering, Algebra II, and Honors
+          Geometry. I have also worked as a Consulting Software Engineer at
+          Frame, designing graphics systems and managing backend operations,
+          and at VirBELA. In 2007, I was named DoDEA Guam District Teacher
+          of the Year.
         </p>
         <p aria-hidden="true" class="m-0 font-light text-base">
           <span>
-            Hi, I'm <b class="font-bold">{SITE.author.fullName}</b>, a
-            full-stack developer (frontend-leaning) with a good eye for design.
+            Hi, I'm <b class="font-bold">{SITE.author.fullName}</b>. I teach
+            Engineering, Honors Physics, STEM Electronics and Robotics, and
+            Computer Game Development.
           </span>
           <br />
           <span class="block mt-2">
-            I've worked across startups, consultancy agencies and corporate
-            companies, often as the bridge between designers and engineers.
+            I have taught in Secondary Education since 2013, including AP
+            Calculus, Engineering, Algebra II, and Honors Geometry.
           </span>
           <span class="block mt-2">
-            If you have a project in mind, want to collaborate, or just want to
-            say hello, I'd love to hear from you.
+            I have also worked as a Consulting Software Engineer at Frame,
+            designing graphics systems and managing backend operations, and
+            at VirBELA.
           </span>
           <span class="block mt-2">
-            Beyond coding, I'm passionate about design, illustration, animation,
-            photography, and parametric 3D modelling. I love travelling, and I
-            collect vintage passports.
+            In 2007, I was named DoDEA Guam District Teacher of the Year.
           </span>
         </p>
       </div>
@@ -54,7 +53,7 @@ import AvatarSprite from "./AvatarSprite.astro";
           >
             <Button aria-label="github profile">
               <Icon name="ri:github-fill" />
-              <span class="sr-only" data-umami-event="github button"
+              <span class="sr-only"
                 >GitHub Profile</span
               >
             </Button>
@@ -66,7 +65,7 @@ import AvatarSprite from "./AvatarSprite.astro";
           >
             <Button aria-label="linkedin profile">
               <Icon name="ri:linkedin-box-fill" />
-              <span class="sr-only" data-umami-event="linkedin button"
+              <span class="sr-only"
                 >Linkedin Profile</span
               >
             </Button>
@@ -74,19 +73,12 @@ import AvatarSprite from "./AvatarSprite.astro";
           <Tooltip client:visible>
             <Button aria-label="easter egg btn">
               <Icon name="ri:emotion-laugh-line" />
-              <span class="sr-only" data-umami-event="Easter egg button"
+              <span class="sr-only"
                 >Easter egg button</span
               >
             </Button>
           </Tooltip>
         </div>
-        <Button aria-label="book a call" data-cal-link={SITE.cal.username}>
-          <span
-            data-umami-event="Book a call"
-            data-cal-link={SITE.cal.username}
-            class="font-bold whitespace-nowrap">Book a call</span
-          >
-        </Button>
       </div>
     </div>
     <AvatarSprite

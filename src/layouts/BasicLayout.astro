@@ -8,6 +8,7 @@ import GridTransition from "../components/GridTransition.astro";
 import StylePanel from "../components/StylePanel.astro";
 import { BUTTON_FRAME, cssVars } from "../lib/nine-slice";
 import { SHEET_BY_THEME } from "../lib/avatar-sprite.mjs";
+import { withBase } from "../lib/base-path.mjs";
 
 const buttonFrameVars = `:root{${cssVars(BUTTON_FRAME)}}`;
 
@@ -43,10 +44,9 @@ const headBootstrap = `
 interface Props {
   title: string;
   description: string;
-  page?: "travel" | "blog";
+  page?: "earth" | "blog";
   pubDate?: string;
   hideSoundToggle?: boolean;
-  hideCal?: boolean;
   hideCompanion?: boolean;
 }
 
@@ -56,72 +56,10 @@ const {
   page,
   pubDate,
   hideSoundToggle,
-  hideCal,
   hideCompanion,
 } = Astro.props;
-const image = `${Astro.url.origin}/og-image.png`;
-
-const calEmbedScript = `
-  function initCal() {
-  (function (C, A, L) {
-    let p = function (a, ar) {
-      a.q.push(ar);
-    };
-    let d = C.document;
-    C.Cal =
-      C.Cal ||
-      function () {
-        let cal = C.Cal;
-        let ar = arguments;
-        if (!cal.loaded) {
-          cal.ns = {};
-          cal.q = cal.q || [];
-          d.head.appendChild(d.createElement("script")).src = A;
-          cal.loaded = true;
-        }
-        if (ar[0] === L) {
-          const api = function () {
-            p(api, arguments);
-          };
-          const namespace = ar[1];
-          api.q = api.q || [];
-          if (typeof namespace === "string") {
-            cal.ns[namespace] = cal.ns[namespace] || api;
-            p(cal.ns[namespace], ar);
-            p(cal, ["initNamespace", namespace]);
-          } else p(cal, ar);
-          return;
-        }
-        p(cal, ar);
-      };
-  })(window, "https://app.cal.com/embed/embed.js", "init");
-  const calNamespace =
-    document.documentElement.dataset.calNamespace || "15min";
-  const calOrigin =
-    document.documentElement.dataset.calOrigin || "https://cal.com";
-
-  Cal("init", calNamespace, { origin: calOrigin });
-
-  Cal.ns[calNamespace]("ui", {
-    styles: { branding: { brandColor: "#000000" } },
-    hideEventTypeDetails: false,
-    layout: "month_view",
-  });
-  }
-
-  var calStarted = false;
-  function startCal(event) {
-    if (calStarted) return;
-    var target = event.target;
-    if (!target || !target.closest || !target.closest("[data-cal-link]")) return;
-    calStarted = true;
-    initCal();
-  }
-
-  ["pointerover", "touchstart", "focusin", "click"].forEach(function (type) {
-    document.addEventListener(type, startCal, { passive: true });
-  });
-`;
+const siteRoot = new URL(import.meta.env.BASE_URL, Astro.url.origin).href;
+const image = new URL(withBase("/og-image.png"), Astro.url.origin).href;
 
 const schema =
   page !== "blog"
@@ -129,38 +67,19 @@ const schema =
         "@context": "https://schema.org",
         "@type": "Person",
         name: SITE.author.fullName,
-        url: Astro.url.origin,
-        sameAs: [
-          SITE.links.linkedin,
-          SITE.links.github,
-          SITE.links.dribbble,
-          SITE.links.behance,
-        ],
-        image: `${Astro.url.origin}/og-image.png`,
+        url: siteRoot,
+        sameAs: [SITE.links.linkedin, SITE.links.github],
+        image: image,
         jobTitle: SITE.author.jobTitle,
         knowsAbout: [
-          "JavaScript",
-          "React",
-          "Astro",
-          "Solid.js",
-          "Svelte",
-          "Node.js",
-          "User Experience",
-          "Web Development",
+          "Engineering",
+          "Honors Physics",
+          "STEM Electronics",
+          "Robotics",
+          "Computer Game Development",
+          "Graphics Systems",
+          "Backend Operations",
         ],
-        worksFor: {
-          "@type": "Organization",
-          name: "Self-Employed",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: SITE.location.countryName,
-            addressCountry: SITE.location.countryCode,
-          },
-        },
-        nationality: {
-          "@type": "Country",
-          name: SITE.location.countryName,
-        },
       }
     : {
         "@context": "https://schema.org",
@@ -171,11 +90,11 @@ const schema =
         },
         headline: title || title,
         description: description || title,
-        image: `${Astro.url.origin}/og-image.png`,
+        image: image,
         author: {
           "@type": "Person",
           name: SITE.author.shortName,
-          url: Astro.url.origin,
+          url: siteRoot,
           sameAs: [SITE.links.linkedin, SITE.links.github],
         },
         publisher: {
@@ -183,7 +102,7 @@ const schema =
           name: SITE.author.shortName,
           logo: {
             "@type": "ImageObject",
-            url: `${Astro.url.origin}/og-image.png`,
+            url: image,
           },
         },
         datePublished: pubDate || new Date().toISOString(),
@@ -192,11 +111,7 @@ const schema =
 ---
 
 <!doctype html>
-<html
-  lang="en"
-  data-cal-namespace={SITE.cal.durationNamespace}
-  data-cal-origin={SITE.cal.origin}
->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <Font cssVariable="--font-cabinet-grotesk" preload />
@@ -204,12 +119,12 @@ const schema =
     <script is:inline set:html={headBootstrap} />
     <ClientRouter />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Gianmarco Cavallo" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" href={withBase("/favicon-96x96.png")} sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="shortcut icon" href={withBase("/favicon.ico")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
+    <meta name="apple-mobile-web-app-title" content={SITE.author.fullName} />
+    <link rel="manifest" href={withBase("/site.webmanifest")} />
     <meta content={Astro.generator} name="generator" />
     <title>{title}</title>
     <meta content={description} name="description" />
@@ -218,7 +133,7 @@ const schema =
     <meta name="author" content={SITE.author.fullName} />
     <meta
       name="keywords"
-      content={`full stack developer, web developer, React, Astro, Solid.js, Svelte, freelance developer, ${SITE.location.countryName}, UX, animations, micro-interactions`}
+        content={`engineering teacher, honors physics, STEM electronics, robotics, computer game development, consulting software engineer, graphics systems, backend operations, ${SITE.location.countryName}`}
     />
     <meta
       content={page === "blog" ? "article" : "website"}
@@ -226,11 +141,11 @@ const schema =
     />
     <meta content={title} property="og:title" />
     <meta content={description} property="og:description" />
-    <meta content={Astro.url.origin} property="og:url" />
+    <meta content={Astro.url.href} property="og:url" />
     <meta property="og:site_name" content={SITE.author.fullName} />
     <meta property="og:locale" content="en_US" />
     <meta
-      content={image || `${Astro.url.origin}/og-image.png`}
+      content={image}
       property="og:image"
     />
     <meta property="og:image:alt" content={description} />
@@ -240,9 +155,8 @@ const schema =
     <meta content="summary_large_image" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta name="twitter:creator" content={`@${SITE.author.twitterHandle}`} />
     <meta
-      content={image || `${Astro.url.origin}/og-image.png`}
+      content={image}
       name="twitter:image"
     />
 
@@ -252,24 +166,7 @@ const schema =
       set:html={JSON.stringify(schema)}
       type="application/ld+json"
     />
-    <script
-      defer
-      is:inline
-      src="https://cloud.umami.is/script.js"
-      data-website-id={import.meta.env.UMAMI_WEBSITE_ID}
-      data-domains={SITE.site.domain}></script>
-    <script
-      src="https://analytics.ahrefs.com/analytics.js"
-      data-key={import.meta.env.AHREFS_ANALYTICS_KEY}
-      async></script>
 
-    <!-- Cal element-click embed code begins -->
-    {
-      !hideCal && (
-        <script is:inline type="text/javascript" set:html={calEmbedScript} />
-      )
-    }
-    <!-- Cal element-click embed code ends -->
 
     <style is:inline set:html={buttonFrameVars}></style>
   </head>
@@ -406,7 +303,7 @@ const schema =
     "color:var(--darkslate-200);font-size:12px;",
   );
   console.log(
-    `%c💼  ${SITE.links.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}\n📧  ${SITE.links.email}`,
+    `%c💼  ${SITE.links.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`,
     "color:var(--primary-300);font-size:12px;line-height:2;",
   );
 </script>

@@ -169,8 +169,8 @@ fs.writeFileSync(path.join(outDir, "favicon.svg"), svg);
 written.push(`favicon.svg (${svg.split("<rect").length - 2} rects)`);
 
 const manifest = {
-  name: "Gianmarco Cavallo",
-  short_name: "Gian. C.",
+  name: "Eric Eisaman",
+  short_name: "Eric E.",
   icons: [
     {
       src: "/web-app-manifest-192x192.png",

@@ -4,13 +4,18 @@ import {
   type AnimationPlaybackControls,
   type AnimationSequence,
 } from "motion";
+import PhysicsElectronics from "../../assets/graphics/physics-electronics.webp";
+import ProceduralAudio from "../../assets/graphics/procedural-audio.webp";
+import TowerDefense from "../../assets/graphics/tower-defense.webp";
+import WebgpuParticles from "../../assets/graphics/webgpu-particles.webp";
+import SpriteSheet from "../../assets/graphics/sprite-sheet.webp";
 
 const images = [
-  "https://images.pexels.com/photos/17860201/pexels-photo-17860201/free-photo-of-yellow-full-moon-in-the-evening-sky.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
-  "https://images.pexels.com/photos/18091901/pexels-photo-18091901/free-photo-of-light-city-road-traffic.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-  "https://images.pexels.com/photos/17427379/pexels-photo-17427379/free-photo-of-a-pelican-by-a-sea.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-  "https://images.pexels.com/photos/18306269/pexels-photo-18306269.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
-  "https://images.pexels.com/photos/17427379/pexels-photo-17427379/free-photo-of-a-pelican-by-a-sea.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+  PhysicsElectronics.src,
+  ProceduralAudio.src,
+  TowerDefense.src,
+  WebgpuParticles.src,
+  SpriteSheet.src,
 ];
 
 const getImagesForColumn = (props: {

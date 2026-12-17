@@ -125,13 +125,13 @@ type RenderOptions = {
   isStatic?: boolean;
   enableHover?: boolean;
   projectionScale: number;
-  visitedCountries: typeof SITE.visitedCountries;
+  highlightedCountries: typeof SITE.highlightedCountries;
 };
 
 function renderGlobe(
   container: HTMLDivElement,
   features: CountryFeature[],
-  { isStatic, enableHover, projectionScale, visitedCountries }: RenderOptions,
+  { isStatic, enableHover, projectionScale, highlightedCountries }: RenderOptions,
 ): () => void {
   const ringOuter = projectionScale + RING_OFFSET;
   const ringOutermost = ringOuter + RING_TICK_LENGTH;
@@ -156,25 +156,6 @@ function renderGlobe(
     .attr("height", height);
 
   const defs = svg.append("defs");
-
-  const taiwanPattern = defs
-    .append("pattern")
-    .attr("id", "taiwan-stripes")
-    .attr("width", 3)
-    .attr("height", 3)
-    .attr("patternUnits", "userSpaceOnUse")
-    .attr("patternTransform", "rotate(45)");
-  taiwanPattern
-    .append("rect")
-    .attr("width", 3)
-    .attr("height", 3)
-    .attr("fill", COUNTRY_FILL);
-  taiwanPattern
-    .append("rect")
-    .attr("width", 1.5)
-    .attr("height", 3)
-    .attr("fill", "var(--primary-500)")
-    .attr("opacity", "0.5");
 
   const stipple = defs
     .append("pattern")
@@ -444,8 +425,7 @@ function renderGlobe(
   });
 
   const fillForCountry = (name: string): string => {
-    if (name === "Taiwan") return "url(#taiwan-stripes)";
-    return visitedCountries.includes(name)
+    return highlightedCountries.includes(name)
       ? "var(--primary-500)"
       : COUNTRY_FILL;
   };
@@ -493,9 +473,9 @@ function renderGlobe(
       .style("cursor", "pointer")
       .on("mouseover", function (event, d) {
         const name = d.properties.name;
-        const isVisited = visitedCountries.includes(name);
+        const isHighlighted = highlightedCountries.includes(name);
         const el = select(this);
-        if (!isVisited && name !== "Taiwan") {
+        if (!isHighlighted) {
           el.style("fill", COUNTRY_HOVER_FILL);
         }
         el.style("opacity", 1).style("stroke-width", 0.5);
@@ -610,7 +590,7 @@ const GlobeComponent = ({ isStatic, enableHover, scale }: Props) => {
         isStatic,
         enableHover,
         projectionScale: scale ?? DEFAULT_PROJECTION_SCALE,
-        visitedCountries: SITE.visitedCountries,
+        highlightedCountries: SITE.highlightedCountries,
       });
     });
   });

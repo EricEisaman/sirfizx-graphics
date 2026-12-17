@@ -1,14 +1,14 @@
 ---
 import Card from "./Card/index.astro";
 import { Image } from "astro:assets";
-import { illustrationsRow1, illustrationsRow2 } from "../lib/illustrations";
+import { graphicsRow1, graphicsRow2 } from "../lib/graphics-works";
 ---
 
 <Card
   colSpan="lg:col-span-1"
   rowSpan="md:row-span-1"
-  title="Design Works"
-  href="/design-works"
+  title="Graphics Works"
+  href="/graphics-works"
 >
   <div
     slot="background"
@@ -27,7 +27,7 @@ import { illustrationsRow1, illustrationsRow2 } from "../lib/illustrations";
     <!-- row 1: left -->
     <div class="flex gap-2 marquee-left">
       {
-        [...illustrationsRow1, ...illustrationsRow1].map(({ src, alt }) => (
+        [...graphicsRow1, ...graphicsRow1].map(({ src, alt }) => (
           <Image
             src={src}
             class="w-14 h-14 rounded-lg object-cover flex-shrink-0"
@@ -44,7 +44,7 @@ import { illustrationsRow1, illustrationsRow2 } from "../lib/illustrations";
     <!-- row 2: right -->
     <div class="flex gap-2 marquee-right">
       {
-        [...illustrationsRow2, ...illustrationsRow2].map(({ src, alt }) => (
+        [...graphicsRow2, ...graphicsRow2].map(({ src, alt }) => (
           <Image
             src={src}
             class="w-14 h-14 rounded-lg object-cover flex-shrink-0"

@@ -2,40 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import BackLink from "../components/BackLink.astro";
 import { SITE } from "../site-config";
-import { db, Guestbook as GuestbookTable, desc, count } from "../lib/db";
-import GuestbookCard from "../components/guestbook/GuestbookCard.astro";
-import GuestbookForm from "../components/guestbook/GuestbookForm.astro";
-import GuestbookPagination from "../components/guestbook/GuestbookPagination.astro";
-import { ENTRIES_PER_PAGE, type GuestbookEntry } from "../lib/guestbook";
 
-const requestedPage = Math.max(
-  1,
-  parseInt(Astro.url.searchParams.get("page") ?? "1", 10),
-);
+export const prerender = true;
 
-Astro.response.headers.set(
-  "Cache-Control",
-  "private, max-age=0, must-revalidate",
-);
-
-const [{ total: totalEntries }] = await db
-  .select({ total: count() })
-  .from(GuestbookTable);
-
-const entries: GuestbookEntry[] = await db
-  .select()
-  .from(GuestbookTable)
-  .orderBy(desc(GuestbookTable.createdAt))
-  .limit(ENTRIES_PER_PAGE)
-  .offset((requestedPage - 1) * ENTRIES_PER_PAGE);
-
-const totalPages = Math.max(1, Math.ceil(totalEntries / ENTRIES_PER_PAGE));
+const signUrl =
+  "https://github.com/EricEisaman/sirfizx-graphics/issues/new?title=Guestbook%3A%20Hello&body=Hi%20Eric%2C%0A%0A";
+const readUrl =
+  "https://github.com/EricEisaman/sirfizx-graphics/issues?q=is%3Aissue+Guestbook";
 ---
 
 <Layout
   title={`${SITE.author.fullName} - Guestbook`}
-  description="Leave a message in my guestbook"
-  hideCal={true}
+  description="Leave a message for Eric Eisaman"
 >
   <div class="flex flex-col items-center px-4 pt-8 pb-24">
     <div class="w-full max-w-3xl mb-16">
@@ -47,36 +25,28 @@ const totalPages = Math.max(1, Math.ceil(totalEntries / ENTRIES_PER_PAGE));
         Guestbook
       </h1>
       <p class="text-darkslate-300 text-sm leading-relaxed">
-        Drop a note, say hi, or share your thoughts. I read every message.
+        Drop a note, say hi, or share your thoughts. Messages are posted as
+        GitHub issues so this site can stay static on GitHub Pages.
       </p>
     </header>
 
-    <GuestbookForm class="w-full max-w-xl mb-12" />
-
-    <section class="w-full max-w-3xl">
-      <h2 id="entries-count" class="text-white text-sm font-semibold mb-4">
-        {totalEntries} messages
-      </h2>
-
-      <div id="entries" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {
-          entries.length === 0 ? (
-            <p
-              data-empty-state
-              class="col-span-2 text-center py-20 text-darkslate-300 text-sm"
-            >
-              No messages yet — be the first to leave one.
-            </p>
-          ) : (
-            entries.map((entry) => <GuestbookCard entry={entry} />)
-          )
-        }
-      </div>
-
-      <GuestbookPagination
-        currentPage={requestedPage}
-        totalPages={totalPages}
-      />
-    </section>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a
+        href={signUrl}
+        target="_blank"
+        rel="noreferrer"
+        class="rounded-xl bg-white text-black px-5 py-3 text-sm font-bold text-center hover:bg-neutral-200 transition-colors"
+      >
+        Sign the guestbook
+      </a>
+      <a
+        href={readUrl}
+        target="_blank"
+        rel="noreferrer"
+        class="rounded-xl border border-white/20 text-white px-5 py-3 text-sm font-bold text-center hover:border-white/50 transition-colors"
+      >
+        Read messages
+      </a>
+    </div>
   </div>
 </Layout>

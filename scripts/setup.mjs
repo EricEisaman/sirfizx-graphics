@@ -7,63 +7,50 @@ import { stdin as input, stdout as output } from "node:process";
 const repoRoot = process.cwd();
 
 const defaults = {
-  site: { url: "https://gianmarcocavallo.com/" },
+  site: {
+    domain: "ericeisaman.github.io",
+    url: "https://ericeisaman.github.io/sirfizx-graphics/",
+  },
   author: {
-    firstName: "Gianmarco",
-    lastName: "Cavallo",
-    fullName: "Gianmarco Cavallo",
-    shortName: "Gianmarco",
-    jobTitle: "Freelance Full Stack Developer",
-    twitterHandle: "gianmarcocavallo", // without "@"
+    firstName: "Eric",
+    lastName: "Eisaman",
+    fullName: "Eric Eisaman",
+    shortName: "Eric",
+    jobTitle: "Engineering, Honors Physics, STEM Electronics and Robotics, and Computer Game Development Teacher",
   },
   location: {
-    countryName: "Italy",
-    countryCode: "IT",
-    timezone: "Europe/Rome",
+    countryName: "United States",
+    countryCode: "US",
+    timezone: "America/New_York",
   },
   links: {
-    github: "https://github.com/Ladvace",
-    linkedin: "https://www.linkedin.com/in/gianmarco-cavallo/",
-    medium: "https://ladvace.medium.com/",
-    discord: "https://discordapp.com/users/163300027618295808",
-    dribble: "https://dribbble.com/Ladvace_Jace",
-    email: "contact@gianmarcocavallo.com",
+    github: "https://github.com/EricEisaman",
+    linkedin: "https://www.linkedin.com/in/eisaman/",
+    medium: "",
+    email: "",
   },
-  cal: {
-    username: "ladvace",
-    durationNamespace: "15min",
-    origin: "https://cal.com",
-  },
-  visitedCountries: [
-    "France",
-    "China",
-    "Italy",
-    "Sri Lanka",
-    "Uzbekistan",
-    "Turkey",
-    "Greece",
-    "Malta",
-    "Hungary",
-    "Portugal",
-    "Morocco",
-    "Greece",
-    "Spain",
-    "Netherlands",
-    "Belgium",
-    "Spain",
-  ],
+  highlightedCountries: ["USA"],
 };
 
 function toCsvArray(value) {
   if (!value?.trim()) return [];
   return value
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().toUpperCase())
     .filter(Boolean);
 }
 
 function generateSiteConfigFile(siteConfig) {
-  return `export const SITE = ${JSON.stringify(siteConfig, null, 2)};\n`;
+  const config = JSON.stringify(siteConfig, null, 2)
+    .replace(
+      `"domain": ${JSON.stringify(siteConfig.site.domain)}`,
+      '"domain": DOMAIN',
+    )
+    .replace(
+      '"highlightedCountries": []',
+      '"highlightedCountries": [] as string[]',
+    );
+  return `export const DOMAIN = ${JSON.stringify(siteConfig.site.domain)};\n\nexport const SITE = ${config};\n`;
 }
 
 async function updateDotEnv(envPath, updates) {
@@ -103,6 +90,7 @@ async function main() {
     return answer.length ? answer : defaultValue;
   };
 
+  const domain = await askOnce("Site domain", defaults.site.domain);
   const siteUrl = await askOnce(
     "Site URL (used for sitemap/robots)",
     defaults.site.url,
@@ -126,41 +114,26 @@ async function main() {
     defaults.location.countryCode,
   );
   const timezone = await askOnce("Timezone (IANA)", defaults.location.timezone);
-  const twitterHandle = await askOnce(
-    "Twitter handle (without @)",
-    defaults.author.twitterHandle,
-  );
   const email = await askOnce("Contact email", defaults.links.email);
 
   const github = await askOnce("GitHub URL", defaults.links.github);
   const linkedin = await askOnce("LinkedIn URL", defaults.links.linkedin);
   const medium = await askOnce("Medium URL", defaults.links.medium);
-  const discord = await askOnce("Discord URL", defaults.links.discord);
-  const dribble = await askOnce("Dribbble URL", defaults.links.dribble);
 
-  const calUsername = await askOnce(
-    "Cal.com username (data-cal-link)",
-    defaults.cal.username,
-  );
-  const calNamespace = await askOnce(
-    "Cal.com duration namespace (Cal.ns[...])",
-    defaults.cal.durationNamespace,
-  );
 
-  const visitedCountriesCsv = await askOnce(
-    "Visited countries (comma-separated)",
-    defaults.visitedCountries.join(", "),
+  const highlightedCountriesCsv = await askOnce(
+    "Highlighted countries (ISO3 codes, comma-separated)",
+    defaults.highlightedCountries.join(", "),
   );
 
   const siteConfig = {
-    site: { url: siteUrl },
+    site: { domain, url: siteUrl },
     author: {
       firstName,
       lastName,
       fullName,
       shortName: firstName,
       jobTitle,
-      twitterHandle,
     },
     location: {
       countryName,
@@ -171,16 +144,9 @@ async function main() {
       github,
       linkedin,
       medium,
-      discord,
-      dribble,
       email,
     },
-    cal: {
-      username: calUsername,
-      durationNamespace: calNamespace,
-      origin: defaults.cal.origin,
-    },
-    visitedCountries: toCsvArray(visitedCountriesCsv),
+    highlightedCountries: toCsvArray(highlightedCountriesCsv),
   };
 
   const siteConfigPath = path.join(repoRoot, "src", "site-config.ts");

@@ -1,3 +1,5 @@
+import { SITE } from "../site-config";
+
 export function getCurrentTimeInTimezone(timezone: string): Date {
   return new Date(new Date().toLocaleString("en-US", { timeZone: timezone }));
 }
@@ -7,7 +9,7 @@ export function formatTimeTo12H(date: Date): string {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-    timeZone: "Europe/Rome",
+    timeZone: SITE.location.timezone,
   };
 
   return new Intl.DateTimeFormat("en-US", options).format(date);

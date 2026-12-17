@@ -1,4 +1,10 @@
 import { createSignal, createEffect, onMount, onCleanup, For } from "solid-js";
+import TowerDefense from "../../assets/graphics/tower-defense.webp";
+import ArcadeMaze from "../../assets/graphics/arcade-maze.webp";
+import SpriteSheet from "../../assets/graphics/sprite-sheet.webp";
+import WebgpuParticles from "../../assets/graphics/webgpu-particles.webp";
+import WebxrClassroom from "../../assets/graphics/webxr-classroom.webp";
+import RoboticsArm from "../../assets/graphics/robotics-arm.webp";
 
 interface CarouselItem {
   title: string;
@@ -15,30 +21,12 @@ const Carousel = () => {
   const speedDrag: number = -0.1;
 
   const carouselItems: CarouselItem[] = [
-    {
-      title: "Darius",
-      imgSrc: "/darius.webp",
-    },
-    {
-      title: "Aatrox",
-      imgSrc: "/aatrox.webp",
-    },
-    {
-      title: "Akali",
-      imgSrc: "/akali.webp",
-    },
-    {
-      title: "Alistar",
-      imgSrc: "/alistar.webp",
-    },
-    {
-      title: "Garen",
-      imgSrc: "/garen.webp",
-    },
-    {
-      title: "Hecarim",
-      imgSrc: "/hecarim.webp",
-    },
+    { title: "Tower Defense", imgSrc: TowerDefense.src },
+    { title: "Arcade Maze", imgSrc: ArcadeMaze.src },
+    { title: "Sprite Sheet", imgSrc: SpriteSheet.src },
+    { title: "WebGPU Particles", imgSrc: WebgpuParticles.src },
+    { title: "WebXR Classroom", imgSrc: WebxrClassroom.src },
+    { title: "Robotics Arm", imgSrc: RoboticsArm.src },
   ];
 
   const getZindex = (array: CarouselItem[], index: number): number[] =>

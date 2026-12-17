@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import BackLink from "../components/BackLink.astro";
-import { illustrationsAll } from "../lib/illustrations";
+import { graphicsAll } from "../lib/graphics-works";
 import { SITE } from "../site-config";
 
 export const prerender = true;
@@ -54,8 +54,8 @@ export const prerender = true;
 </script>
 
 <Layout
-  title={`${SITE.author.fullName} - Design works`}
-  description="A collection of some of my design works"
+  title={`${SITE.author.fullName} - Graphics works`}
+  description="Games, simulations, sprites, shaders, robotics, and interactive graphics by Eric Eisaman"
   hideSoundToggle={true}
 >
   <div
@@ -80,15 +80,15 @@ export const prerender = true;
   <main class="w-full max-w-5xl mx-auto px-6 py-10 text-white">
     <BackLink href="/" class="mb-8" />
 
-    <h1 class="text-4xl font-bold mb-2">Design works</h1>
+    <h1 class="text-4xl font-bold mb-2">Graphics works</h1>
     <p class="text-darkslate-300 text-sm mb-10">
-      Illustrations, logos, explorations and graphic work I've done over the
-      years.
+      Games, simulations, sprites, shaders, robotics, and interactive
+      graphics.
     </p>
 
     <div class="masonry">
       {
-        illustrationsAll.map(({ src, alt }) => (
+        graphicsAll.map(({ src, alt }) => (
           <div class="masonry-item">
             <Image
               src={src}

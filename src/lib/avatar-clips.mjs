@@ -1,6 +1,8 @@
+import { withBase } from "./base-path.mjs";
+
 export const CLIP_CELL = { W: 207, H: 336 };
 
-export const ATLAS = { sheet: "/avatar-atlas.webp", cols: 13, rows: 4 };
+export const ATLAS = { sheet: withBase("/avatar-atlas.webp"), cols: 13, rows: 4 };
 
 export const ATLAS_BACKGROUND_SIZE = `${ATLAS.cols * 100}% ${ATLAS.rows * 100}%`;
 

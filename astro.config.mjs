@@ -1,6 +1,5 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import netlify from "@astrojs/netlify";
 import robotsTxt from "astro-robots-txt";
 import UnoCSS from "@unocss/astro";
 import icon from "astro-icon";
@@ -12,9 +11,11 @@ import svelte from "@astrojs/svelte";
 
 import { unified } from "@astrojs/markdown-remark";
 
-const envSiteUrl = process.env.SITE_URL ?? "https://gianmarcocavallo.com/";
-const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
-const siteNoTrailingSlash = site.endsWith("/") ? site.slice(0, -1) : site;
+const envSiteUrl = process.env.SITE_URL ?? "https://ericeisaman.github.io/sirfizx-graphics/";
+const parsedSiteUrl = new URL(envSiteUrl);
+const site = parsedSiteUrl.origin;
+const base = parsedSiteUrl.pathname.replace(/\/$/, "") || "/";
+const siteRoot = `${site}${base === "/" ? "" : base}`;
 
 // https://astro.build/config
 export default defineConfig({
@@ -60,12 +61,13 @@ export default defineConfig({
     },
   ],
   site,
+  base,
   integrations: [
     sitemap(),
     robotsTxt({
       sitemap: [
-        `${siteNoTrailingSlash}/sitemap-index.xml`,
-        `${siteNoTrailingSlash}/sitemap-0.xml`,
+        `${siteRoot}/sitemap-index.xml`,
+        `${siteRoot}/sitemap-0.xml`,
       ],
     }),
     solidJs(),
@@ -80,9 +82,5 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: "hover",
   },
-  output: "server",
-  adapter: netlify({ middlewareMode: "edge" }),
-  vite: {
-    assetsInclude: "**/*.riv",
-  },
+  output: "static",
 });

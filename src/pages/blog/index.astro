@@ -1,22 +1,56 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import BackLink from "../../components/BackLink.astro";
 import { SITE } from "../../site-config";
+import { withBase } from "../../lib/base-path.mjs";
 
 export const prerender = true;
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <Layout
-  description="Software developer with strong focus on the user experience animations and micro interactions"
+  description="Notes on engineering, honors physics, STEM electronics and robotics, computer game development, and interactive graphics by Eric Eisaman."
   title={`${SITE.author.fullName} - Blog`}
 >
   <main
-    class="w-screen h-screen flex flex-col justify-start items-start max-w-3xl mx-auto p-8"
+    class="w-screen min-h-screen flex flex-col justify-start items-start max-w-3xl mx-auto p-8"
   >
     <BackLink href="/" class="mb-8" />
     <h1 class="text-4xl font-bold mb-4 text-neutral-100">Posts</h1>
-    <p class="text-darkslate-300 text-sm">
-      Nothing to say right now... check back later (or don't, no pressure 🙃)
+    <p class="text-darkslate-300 text-sm mb-10">
+      Engineering, physics, robotics, game development, and interactive
+      graphics.
     </p>
+    {
+      posts.length === 0 ? (
+        <p class="text-darkslate-300 text-sm">No posts yet.</p>
+      ) : (
+        <div class="flex flex-col gap-8 w-full">
+          {posts.map((post) => (
+            <article>
+              <a href={withBase(`/blog/${post.id}/`)} class="group block">
+                <h2 class="text-2xl font-bold text-neutral-100 group-hover:underline">
+                  {post.data.title}
+                </h2>
+                <p class="text-darkslate-300 text-sm mt-2">
+                  {post.data.description}
+                </p>
+                <p class="text-darkslate-400 text-xs mt-3">
+                  {post.data.pubDate.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </p>
+              </a>
+            </article>
+          ))}
+        </div>
+      )
+    }
   </main>
 </Layout>

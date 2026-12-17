@@ -8,7 +8,7 @@ import TimeZone from "../components/TimeZoneCard.astro";
 import AboutMe from "../components/AboutMe.astro";
 import Now from "../components/Now.astro";
 import Globe from "../components/Globe";
-import DesignWorksCard from "../components/DesignWorksCard.astro";
+import GraphicsWorksCard from "../components/GraphicsWorksCard.astro";
 import PixelHeart from "../components/PixelHeart.astro";
 import { SITE } from "../site-config";
 
@@ -26,7 +26,7 @@ export const prerender = true;
 </script>
 
 <Layout
-  description={`I'm a developer based in ${SITE.location.countryName}, passionate about user experience and specializing in engaging animations and micro-interactions. My primary tools of choice include: JavaScript, React, Solid.js, Astro, Svelte, and Node.js.`}
+  description={`${SITE.author.fullName} teaches Engineering, Honors Physics, STEM Electronics and Robotics, and Computer Game Development in ${SITE.location.countryName}. He has also worked as a Consulting Software Engineer designing graphics systems.`}
   title={`${SITE.author.fullName} - ${SITE.author.jobTitle}`}
 >
   <main
@@ -36,7 +36,7 @@ export const prerender = true;
     <AboutMe />
     <ContactsCard />
     <TimeZone />
-    <DesignWorksCard />
+    <GraphicsWorksCard />
     <Now />
     <Card href="playground" colSpan="md:col-span-1" rowSpan="md:row-span-1">
       <div slot="background" class="absolute inset-0 -z-10 overflow-hidden">
@@ -75,13 +75,13 @@ export const prerender = true;
         <h2 class="text-xl md:text-2xl lg:text-xl font-bold m-0">Blog</h2>
       </div>
     </Card>
-    <Card colSpan="md:col-span-1" href="travel" rowSpan="md:row-span-1">
+    <Card colSpan="md:col-span-1" href="earth" rowSpan="md:row-span-1">
       <div class="flex items-center">
         <div class="w-13 h-13 flex-shrink-0 relative z-0">
           <Globe client:visible scale={24} />
         </div>
         <h2 class="text-lg font-bold m-0 relative z-20 -ml-5 min-w-0">
-          Countries I visited
+          Earth Online
         </h2>
       </div>
     </Card>

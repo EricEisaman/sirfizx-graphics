@@ -9,7 +9,7 @@ export async function GET(context) {
   const blog = await getCollection("blog");
   return rss({
     title: `${SITE.author.fullName}'s Blog`,
-    description: "my blog",
+    description: "Engineering, physics, robotics, game development, and interactive graphics by Eric Eisaman",
     site: context.site,
     items: blog.map((post) => ({
       title: post.data.title,
